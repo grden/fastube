@@ -24,7 +24,3 @@
 - `https://uxc.eunnho.store:5001/`: adaptive speed segment 관련 서버.
 - `https://uxc.eunnho.store:8001/`: block/time tracking, ESM 응답 관련 서버.
 - `http://127.0.0.1:42424/`: progressive URL을 얻기 위한 선택적 로컬 서버.
-
-## 주의
-
-`manifest.json`에 Chrome extension key가 포함되어 있습니다. 공개 저장소에 올리기 전에 유지할지 제거할지 확인해야 합니다.
