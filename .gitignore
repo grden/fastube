@@ -54,3 +54,6 @@ exports/
 local_data/
 raw_data/
 *.csv.tmp
+
+# Local server binaries with embedded third-party API keys
+server/server_windows/getprogressiveurlserver.exe
