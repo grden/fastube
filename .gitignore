@@ -1,0 +1,56 @@
+# OS/editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*.tmp
+*.temp
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment and local secrets
+.env
+.env.*
+!.env.example
+*.local
+
+# Node/Vite dependencies and build output
+node_modules/
+dist/
+build/
+.vite/
+.vite-temp/
+coverage/
+
+# TypeScript/build caches
+*.tsbuildinfo
+.eslintcache
+
+# Package-manager caches
+.npm/
+.pnpm-store/
+.yarn/cache/
+.yarn/unplugged/
+.yarn/build-state.yml
+.yarn/install-state.gz
+
+# Local assistant/tooling state
+.claude/settings.local.json
+
+# Python/cache artifacts from local tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Temporary research exports and raw local data
+exports/
+local_data/
+raw_data/
+*.csv.tmp

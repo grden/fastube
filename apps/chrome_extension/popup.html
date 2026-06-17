@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>FastTube</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+
+      body {
+        font-family: "Noto Sans KR", "Segoe UI", sans-serif;
+        background: #0f0f0f;
+        color: #e8e8e8;
+        width: 280px;
+        padding: 16px;
+      }
+
+      .logo {
+        font-size: 15px;
+        font-weight: 700;
+        color: #ff4e4e;
+        margin-bottom: 14px;
+        letter-spacing: -0.3px;
+      }
+
+      /* 모드 토글 */
+      .mode-toggle {
+        display: flex;
+        background: #1e1e1e;
+        border-radius: 8px;
+        padding: 3px;
+        gap: 3px;
+        margin-bottom: 14px;
+      }
+
+      .mode-btn {
+        flex: 1;
+        padding: 7px 0;
+        border: none;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        background: transparent;
+        color: #888;
+        transition: all 0.18s ease;
+      }
+
+      .mode-btn.active {
+        background: #ff4e4e;
+        color: #fff;
+      }
+
+      /* 고정 배속 프리셋 */
+      .speed-panel {
+        display: none;
+        margin-bottom: 14px;
+      }
+
+      .speed-panel.visible {
+        display: block;
+      }
+
+      .speed-label {
+        font-size: 11px;
+        color: #666;
+        margin-bottom: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .speed-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+      }
+
+      .speed-chip {
+        padding: 8px 0;
+        border: 1.5px solid #2e2e2e;
+        border-radius: 7px;
+        background: #1a1a1a;
+        color: #ccc;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        text-align: center;
+        transition: all 0.15s ease;
+      }
+
+      .speed-chip:hover {
+        border-color: #ff4e4e;
+        color: #ff4e4e;
+      }
+
+      .speed-chip.selected {
+        background: #ff4e4e;
+        border-color: #ff4e4e;
+        color: #fff;
+      }
+
+      /* 부스트 칩 */
+      .boost-chip {
+        padding: 6px 0;
+        border: 1.5px solid #2e2e2e;
+        border-radius: 7px;
+        background: #1a1a1a;
+        color: #ccc;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        text-align: center;
+        transition: all 0.15s ease;
+      }
+
+      .boost-chip:hover {
+        border-color: #7c3aed;
+        color: #7c3aed;
+      }
+
+      .boost-chip.selected {
+        background: #7c3aed;
+        border-color: #7c3aed;
+        color: #fff;
+      }
+
+      /* 구분선 */
+      .divider {
+        border: none;
+        border-top: 1px solid #1e1e1e;
+        margin: 12px 0;
+      }
+
+      /* 절약 시간 */
+      .save-section .section-title {
+        font-size: 11px;
+        color: #555;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 10px;
+      }
+
+      .save-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 7px;
+      }
+
+      .save-row .label {
+        font-size: 12px;
+        color: #666;
+      }
+
+      .save-row .value {
+        font-size: 13px;
+        font-weight: 700;
+        color: #4ade80;
+      }
+
+      .save-row.total .value {
+        font-size: 15px;
+        color: #ff4e4e;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="logo">⚡ FastTube</div>
+
+    <!-- 모드 선택 토글 -->
+    <div class="mode-toggle">
+      <button class="mode-btn" id="btn-smart">스마트 배속</button>
+      <button class="mode-btn" id="btn-fixed">고정 배속</button>
+    </div>
+
+    <!-- 고정 배속 프리셋 (고정 배속 선택 시 표시) -->
+    <div class="speed-panel" id="speed-panel">
+      <div class="speed-label">배속 선택</div>
+      <div class="speed-grid" id="speed-grid"></div>
+    </div>
+
+    <hr class="divider" />
+
+    <!-- 현재 영상 평균 배속 (스마트 배속 모드일 때만 표시) -->
+    <div id="avg-speed-section" style="display:none; margin-bottom: 12px;">
+      <div class="section-title" style="font-size:11px;color:#555;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;">현재 영상 배속</div>
+      <div style="display:flex;align-items:baseline;gap:6px;margin-bottom:8px;">
+        <span id="avg-speed-value" style="font-size:26px;font-weight:800;color:#facc15;">—</span>
+        <span style="font-size:13px;color:#555;">x 평균</span>
+        <span id="avg-speed-coverage" style="font-size:11px;color:#444;margin-left:auto;"></span>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <div style="flex:1;background:#1a1a1a;border-radius:7px;padding:6px 10px;">
+          <div style="font-size:10px;color:#555;margin-bottom:2px;">최소</div>
+          <div style="font-size:14px;font-weight:700;color:#60a5fa;"><span id="min-speed-value">—</span><span style="font-size:11px;color:#444;">x</span></div>
+        </div>
+        <div style="flex:1;background:#1a1a1a;border-radius:7px;padding:6px 10px;">
+          <div style="font-size:10px;color:#555;margin-bottom:2px;">최대</div>
+          <div style="font-size:14px;font-weight:700;color:#f87171;"><span id="max-speed-value">—</span><span style="font-size:11px;color:#444;">x</span></div>
+        </div>
+      </div>
+      <div style="margin-top:10px;">
+        <div style="font-size:10px;color:#555;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.5px;">⚡ 최대 배속</div>
+        <div id="boost-grid" style="display:grid;grid-template-columns:repeat(5,1fr);gap:5px;"></div>
+      </div>
+    </div>
+
+    <hr class="divider" />
+
+    <!-- 누적 절약 시간 -->
+    <div class="save-section">
+      <div class="section-title">누적 절약 시간</div>
+      <div class="save-row">
+        <span class="label">직접 설정 배속</span>
+        <span class="value" id="userTime">0초</span>
+      </div>
+      <div class="save-row">
+        <span class="label">자동 최적화 배속</span>
+        <span class="value" id="serviceTime">0초</span>
+      </div>
+      <div class="save-row total">
+        <span class="label">총 절약</span>
+        <span class="value" id="totalTime">0초</span>
+      </div>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
