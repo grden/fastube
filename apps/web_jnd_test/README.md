@@ -34,5 +34,4 @@ npm run dev
 
 ## 참고
 
-- 큰 영상 파일이 포함되어 있습니다. GitHub 업로드 시 Git LFS 사용 여부를 확인해야 합니다.
-- `package.json`에는 npm script가 있고, `yarn.lock`도 함께 있습니다. 실제 운용에서 npm/yarn 중 하나로 정리하는 것이 좋습니다.
+- 큰 영상 파일이 포함되어 있어, GitHub 업로드 시 Git LFS 사용 여부를 확인 필요.

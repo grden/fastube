@@ -19,25 +19,26 @@
 └── .codex/                      # Codex용 hooks, 설정
 ```
 
-## apps
+## apps/
 
 - [`apps/web_youtube_ad`](apps/web_youtube_ad/README.md): YouTube와 유사한 UI에서 광고 조건에 따른 사용자 반응을 확인하기 위한 실험 웹사이트
 - [`apps/web_jnd_test`](apps/web_jnd_test/README.md): 사용자가 영상 간 배속 차이를 어느 정도부터 감지하는지 확인하기 위한 JND 실험 웹사이트
 - [`apps/chrome_extension`](apps/chrome_extension/README.md): 실제 YouTube 페이지에서 적응형 배속을 적용하는 크롬 익스텐션
 
-## docs
+## docs/
 
+- [`docs/research/research_note.md`](docs/research/research_note.md): 날짜별 연구 진행 상황 및 방향, 실험 설계 변경, 파일럿 결과 등을 기록한 메인 연구 노트
 - [`docs/research/collected_data.md`](docs/research/collected_data.md): FastTube가 수집하는 데이터 및 엔드포인트 정리
 - [`docs/research/methodology.md`](docs/research/methodology.md): 적응형 배속 시스템 구현 근거 및 구체적인 방법을 정리
-- [`docs/research/research_note.md`](docs/research/research_note.md): 날짜별 연구 진행 상황 및 방향, 실험 설계 변경, 파일럿 결과 등을 기록한 메인 연구 노트
 - [`docs/research/test_videos_list.md`](docs/research/test_videos_list.md): 실험에 사용할 후보 영상 목록
 - [`docs/research/theoretical_background.md`](docs/research/theoretical_background.md): 이론적 배경 정리
 - [`docs/literature/note/adaptive_speed.md`](docs/literature/note/adaptive_speed.md): 적응형 배속 관련 논문 정리
 - `docs/literature/pdf/`: 참고 논문 PDF 모음
 
-## server
+## server/
 
 - `server/server_unix`: macOS/Linux에서 실행하는 progressive URL 로컬 서버
+  - progressive URL은 video와 audio가 하나로 합쳐진 단일 유튜브 스트림의 URL이다. 사용자가 직접 접근하기 어렵지만, ffmpeg등 라이브러리의 영상 분석 작업 시 필요하므로 해당 서버가 필요.
 - `server/server_windows/`: Windows용 progressive URL 로컬 서버
 
 ## 그 외 연구 보조를 위한 AI 설정
