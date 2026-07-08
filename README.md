@@ -59,3 +59,8 @@
 ### 프레이밍
 - [Xmind](https://app.xmind.com/share/aW1rUSF6?xid=2gkTX0SH) (Xmind)
 - [논문 프레임](https://www.figma.com/board/GclBN1OyP2t74kPgm2VMqP/%EB%85%BC%EB%AC%B8-%ED%94%84%EB%A0%88%EC%9E%84?node-id=0-1&t=2YR19sFGqsmHwgtC-1) (Figma)
+
+### 실험을 위해 배포된 웹사이트
+현재 Vercel을 사용해 호스팅 되고 있으나 여러 이유로 종료될 수 있습니다. 만약 접속이 안 되거나 업데이트를 하고 싶다면, `apps/`의 프로젝트를 직접 호스팅 할 수 있습니다.
+- [YouTube 광고 실험 웹사이트](https://test-tube-khaki.vercel.app/) (`apps/web_youtube_ad/`)
+- [JND 배속 감지 실험 웹사이트](https://jnd-test.vercel.app/) (`apps/web_jnd_test/`)
